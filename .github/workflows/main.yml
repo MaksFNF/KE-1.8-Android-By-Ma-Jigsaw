@@ -43,6 +43,7 @@ jobs:
           haxelib run lime setup flixel
           haxelib install flixel-ui
           haxelib install flixel-addons 3.0.2
+          haxelib set flixel-addons 3.0.2
           haxelib install hscript 2.5.0
           haxelib install polymod 1.7.0
           haxelib install newgrounds 1.3.0
