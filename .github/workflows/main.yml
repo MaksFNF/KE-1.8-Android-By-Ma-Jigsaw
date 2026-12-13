@@ -65,6 +65,9 @@ jobs:
           haxelib set lime 8.0.1
           haxelib list
 
+      - name: Rebuild extension-webm
+        run: haxelib run lime rebuild extension-webm android
+
       - name: Create Version Tag
         run: echo "${{github.run_id}}" > VERSION
 
