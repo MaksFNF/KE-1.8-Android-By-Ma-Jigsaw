@@ -71,7 +71,7 @@ jobs:
             haxelib run lime config ANDROID_NDK_ROOT ${{ steps.setup-ndk.outputs.ndk-path }}
             haxelib run lime config JAVA_HOME $JAVA_HOME
             haxelib run lime config ANDROID_SETUP true
-            haxelib run lime rebuild extension-webm android armv7
+            haxelib run lime rebuild extension-webm android -DHXCPP_ARMV7
 
       - name: Create Version Tag
         run: echo "${{github.run_id}}" > VERSION
@@ -88,7 +88,7 @@ jobs:
           ANDROID_NDK_HOME: ${{ steps.setup-ndk.outputs.ndk-path }}
 
       - name: Compile
-        run: haxelib run lime build android armv7 --app-version="4.0.0-${{ github.run_id}}"
+        run: haxelib run lime build android --app-version="4.0.0-${{ github.run_id}}"
           export HXCPP_ARM7=1
           
       - name: Publish Artifact
