@@ -49,7 +49,7 @@ jobs:
           haxelib install newgrounds 1.3.0
           haxelib git linc_luajit https://github.com/EnigmaEngine/linc_luajit
           haxelib git hxvm-luajit https://github.com/nebulazorua/hxvm-luajit
-          haxelib git extension-webm https://github.com/PsychExtendedThings/extension-webm
+          haxelib git extension-webm https://github.com/Hakai777/Extension-webm-0.0.5-android-
           haxelib git extension-androidtools https://github.com/MAJigsaw77/extension-androidtools.git
           haxelib git AndroidTools https://github.com/Aly-Ant0/AndroidTools
           haxelib set hscript 2.5.0
