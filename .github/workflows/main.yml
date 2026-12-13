@@ -41,7 +41,7 @@ jobs:
           haxelib git hxvm-luajit https://github.com/Kade-github/hxvm-luajit
           haxelib git AndroidTools https://github.com/jigsaw-4277821/AndroidTools
           haxelib git extension-webm https://github.com/Nice-Pain/extension-webm.git
-          haxelib git polymod https://github.com/larsiusprime/polymod
+          haxelib git polymod https://github.com/jigsaw-4277821/polymod
           haxelib install newgrounds 1.3.0
           haxelib git extension-androidtools https://github.com/MAJigsaw77/extension-androidtools
           haxelib list
