@@ -49,7 +49,10 @@ jobs:
       - name: Add AndroidTools sources
         run: |
           git clone --depth 1 https://github.com/jigsaw-4277821/AndroidTools /tmp/androidtools
-          cp -r /tmp/androidtools/android source/
+          echo "=== Содержимое репозитория:"
+          ls -la /tmp/androidtools
+          find /tmp/androidtools -name "*.hx" -not -path "*/.git/*" -exec cp {} source/ \;
+
       - name: Setup Lime
         run: |
           haxelib run lime setup -alias -y
