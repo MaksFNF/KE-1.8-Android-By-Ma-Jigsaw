@@ -29,9 +29,7 @@ class WebmHandler
 	public function makePlayer():Void
 	{
 		io = new WebmIoFile(SUtil.getPath() + vidPath);
-		webm = new WebmPlayer();
-		webm.fuck(io, false);
-		webm.addEventListener(WebmEvent.PLAY, function(e)
+		webm.addEventListener(Webm.PLAY, function():Void
 		{
 			onPlay();
 		});
@@ -54,7 +52,6 @@ class WebmHandler
 	public function updatePlayer():Void
 	{
 		io = new WebmIoFile(SUtil.getPath() + vidPath);
-		webm.fuck(io, false);
 	}
 
 	public function play():Void
@@ -97,13 +94,11 @@ class WebmHandler
 
 	public function pause():Void
 	{
-		webm.changePlaying(false);
 		paused = true;
 	}
 
 	public function resume():Void
 	{
-		webm.changePlaying(true);
 		paused = false;
 	}
 
@@ -122,7 +117,6 @@ class WebmHandler
 	public function clearPause():Void
 	{
 		paused = false;
-		webm.removePause();
 	}
 
 	public function onStop():Void
