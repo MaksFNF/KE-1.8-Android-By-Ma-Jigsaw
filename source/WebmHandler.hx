@@ -29,7 +29,8 @@ class WebmHandler
 	public function makePlayer():Void
 	{
 		io = new WebmIoFile(SUtil.getPath() + vidPath);
-		webm.addEventListener(Webm.PLAY, function():Void
+		webm = new WebmPlayer(io, false);
+		webm.addEventListener(WebmEvent.PLAY, function():Void
 		{
 			onPlay();
 		});
