@@ -30,19 +30,19 @@ class WebmHandler
 	{
 		io = new WebmIoFile(SUtil.getPath() + vidPath);
 		webm = new WebmPlayer(io, false);
-		webm.addEventListener(WebmEvent.PLAY, function():Void
+		webm.addEventListener(WebmEvent.PLAY, function(e:Dynamic):Void
 		{
 			onPlay();
 		});
-		webm.addEventListener(WebmEvent.COMPLETE, function(e)
+		webm.addEventListener(WebmEvent.COMPLETE, function(e:Dynamic)
 		{
 			onEnd();
 		});
-		webm.addEventListener(WebmEvent.STOP, function(e)
+		webm.addEventListener(WebmEvent.STOP, function(e:Dynamic)
 		{
 			onStop();
 		});
-		webm.addEventListener(WebmEvent.RESTART, function(e)
+		webm.addEventListener(WebmEvent.RESTART, function(e:Dynamic)
 		{
 			onRestart();
 		});
