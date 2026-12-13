@@ -71,7 +71,9 @@ jobs:
           haxelib run lime config ANDROID_NDK_ROOT ${{ steps.setup-ndk.outputs.ndk-path }}
           haxelib run lime config JAVA_HOME $JAVA_HOME
           haxelib run lime config ANDROID_SETUP true
-          haxelib run lime rebuild extension-webm android   
+          export HXCPP_ARM7=1
+          haxelib run lime rebuild extension-webm android
+
 
       - name: Create Version Tag
         run: echo "${{github.run_id}}" > VERSION
@@ -89,7 +91,8 @@ jobs:
 
       - name: Compile
         run: haxelib run lime build android --app-version="4.0.0-${{ github.run_id}}"
-
+          export HXCPP_ARM7=1
+          
       - name: Publish Artifact
         uses: actions/upload-artifact@v4
         with:
