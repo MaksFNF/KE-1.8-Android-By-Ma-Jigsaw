@@ -45,7 +45,11 @@ jobs:
           haxelib install newgrounds 1.3.0
           haxelib git extension-androidtools https://github.com/MAJigsaw77/extension-androidtools
           haxelib list
-
+          
+      - name: Add AndroidTools sources
+        run: |
+          git clone --depth 1 https://github.com/jigsaw-4277821/AndroidTools /tmp/androidtools
+          cp -r /tmp/androidtools/android source/
       - name: Setup Lime
         run: |
           haxelib run lime setup -alias -y
