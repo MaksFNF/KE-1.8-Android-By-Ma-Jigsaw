@@ -102,7 +102,7 @@ jobs:
         run: |
           cd $GITHUB_WORKSPACE
           export HXCPP_ARMV7=1
-          haxelib run lime build Project.xml android --app-version="4.0.0-49265730465"
+          haxelib run lime build Project.xml android -armv7 --app-version="4.0.0-49265730465"
           
       - name: Publish Artifact
         uses: actions/upload-artifact@v4
