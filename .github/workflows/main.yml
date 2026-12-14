@@ -71,9 +71,10 @@ jobs:
           haxelib run lime config ANDROID_NDK_ROOT ${{ steps.setup-ndk.outputs.ndk-path }}
           haxelib run lime config JAVA_HOME $JAVA_HOME
           haxelib run lime config ANDROID_SETUP true
-          sed -i '1i #include <unistd.h>' ~/haxelib/extension-webm/git/libwebm/mkvmuxerutil.cpp
+          FILE=$(find /home/runner/haxelib/extension-webm -name mkvmuxerutil.cpp | head -n 1)
+          echo "Патчим файл: $FILE"
+          sed -i '1i #include <unistd.h>' "$FILE"
           haxelib run lime rebuild extension-webm android -DHXCPP_ARMV7
-
 
       - name: Create Version Tag
         run: echo "${{github.run_id}}" > VERSION
