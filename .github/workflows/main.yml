@@ -56,7 +56,7 @@ jobs:
           haxelib git linc_luajit https://github.com/EnigmaEngine/linc_luajit
           haxelib git hxvm-luajit https://github.com/nebulazorua/hxvm-luajit
           haxelib remove extension-webm || true
-          haxelib git extension-webm https://github.com/jigsaw-4277821/extension-webm
+          haxelib install extension-webm
           haxelib git extension-androidtools https://github.com/MAJigsaw77/extension-androidtools.git
           haxelib git AndroidTools https://github.com/Aly-Ant0/AndroidTools
           haxelib set hscript 2.5.0
