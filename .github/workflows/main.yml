@@ -98,8 +98,11 @@ jobs:
           ANDROID_NDK_HOME: ${{ steps.setup-ndk.outputs.ndk-path }}
 
       - name: Compile
-        run: haxelib run lime build android --app-version="4.0.0-${{ github.run_id}}"
-          export HXCPP_ARM7=1
+        run: |
+          cd $GITHUB_WORKSPACE
+          ls -la
+          haxelib run lime build android --app-version="4.0.0-49265730465" export HXCPP_ARMV7=1
+
           
       - name: Publish Artifact
         uses: actions/upload-artifact@v4
