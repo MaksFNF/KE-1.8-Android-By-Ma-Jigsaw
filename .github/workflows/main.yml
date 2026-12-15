@@ -89,14 +89,8 @@ jobs:
           
       - name: Rebuild lua
         run: |
-          echo "=== Все xml-файлы в lua-папках ==="
-          find /home/runner/haxelib/hxvm-luajit /home/runner/haxelib/linc_luajit -type f -iname "*.xml" 2>/dev/null
-          echo "=== Запуск сборки ==="
-          for f in $(find /home/runner/haxelib/hxvm-luajit /home/runner/haxelib/linc_luajit -iname "Build.xml" 2>/dev/null); do
-            echo "=== Собираем: $f ==="
-            export ANDROID_NDK_ROOT=/opt/hostedtoolcache/ndk/r21e/x64
-            haxelib run hxcpp "$f" -Dandroid -DHXCPP_ARMV7 || true
-          done
+          export ANDROID_NDK_ROOT=/opt/hostedtoolcache/ndk/r21e/x64
+          haxelib run hxcpp /home/runner/haxelib/linc_luajit/git/linc/linc_lua.xml -Dandroid -DHXCPP_ARMV7
 
       - name: Create Version Tag
         run: echo "${{github.run_id}}" > VERSION
