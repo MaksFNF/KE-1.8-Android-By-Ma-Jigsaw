@@ -95,7 +95,7 @@ jobs:
             ls "$d"
           done
           echo "=== Ищем Build.xml ==="
-          for f in $(find /home/runner/haxelib/*lua* -maxdepth 3 -iname "Build.xml" 2>/dev/null); do
+          for f in $(find /home/runner/haxelib/*lua* -maxdepth 5 -iname "Build.xml" 2>/dev/null); do
             echo "=== Собираем: $f ==="
             export ANDROID_NDK_ROOT=/opt/hostedtoolcache/ndk/r21e/x64
             haxelib run hxcpp "$f" -Dandroid -DHXCPP_ARMV7 || true
