@@ -89,13 +89,10 @@ jobs:
           
       - name: Rebuild lua
         run: |
-          echo "=== Содержимое lua-папок ==="
-          for d in /home/runner/haxelib/*lua*; do
-            echo "--- $d ---"
-            ls "$d"
-          done
-          echo "=== Ищем Build.xml ==="
-          for f in $(find /home/runner/haxelib/*lua* -maxdepth 5 -iname "Build.xml" 2>/dev/null); do
+          echo "=== Все xml-файлы в lua-папках ==="
+          find /home/runner/haxelib/hxvm-luajit /home/runner/haxelib/linc_luajit -type f -iname "*.xml" 2>/dev/null
+          echo "=== Запуск сборки ==="
+          for f in $(find /home/runner/haxelib/hxvm-luajit /home/runner/haxelib/linc_luajit -iname "Build.xml" 2>/dev/null); do
             echo "=== Собираем: $f ==="
             export ANDROID_NDK_ROOT=/opt/hostedtoolcache/ndk/r21e/x64
             haxelib run hxcpp "$f" -Dandroid -DHXCPP_ARMV7 || true
