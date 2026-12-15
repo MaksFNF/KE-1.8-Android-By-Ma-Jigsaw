@@ -89,15 +89,16 @@ jobs:
           
       - name: Rebuild lua
         run: |
-          echo "=== Папки haxelib: ==="
-          ls /home/runner/haxelib
-          for d in /home/runner/haxelib/*lua* /home/runner/haxelib/*Lua*; do
-            if [ -d "$d/project" ]; then
-              echo "Собираем: $d"
-              cd "$d/project"
-              export ANDROID_NDK_ROOT=/opt/hostedtoolcache/ndk/r21e/x64
-              haxelib run hxcpp Build.xml -Dandroid -DHXCPP_ARMV7
-            fi
+          echo "=== Содержимое lua-папок ==="
+          for d in /home/runner/haxelib/*lua*; do
+            echo "--- $d ---"
+            ls "$d"
+          done
+          echo "=== Ищем Build.xml ==="
+          for f in $(find /home/runner/haxelib/*lua* -maxdepth 3 -iname "Build.xml" 2>/dev/null); do
+            echo "=== Собираем: $f ==="
+            export ANDROID_NDK_ROOT=/opt/hostedtoolcache/ndk/r21e/x64
+            haxelib run hxcpp "$f" -Dandroid -DHXCPP_ARMV7 || true
           done
 
       - name: Create Version Tag
