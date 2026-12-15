@@ -84,6 +84,7 @@ jobs:
           done
           haxelib run lime rebuild extension-webm android || true
           cd /home/runner/haxelib/extension-webm/*/project
+          export ANDROID_NDK_ROOT=/opt/hostedtoolcache/ndk/r21e/x64
           haxelib run hxcpp Build.xml -Dandroid -DHXCPP_ARMV7
 
       - name: Create Version Tag
