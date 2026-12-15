@@ -86,6 +86,7 @@ jobs:
           cd /home/runner/haxelib/extension-webm/*/project
           export ANDROID_NDK_ROOT=/opt/hostedtoolcache/ndk/r21e/x64
           haxelib run hxcpp Build.xml -Dandroid -DHXCPP_ARMV7
+          
       - name: Rebuild linc_luajit
         run: |
           cd /home/runner/haxelib/linc_luajit/*/project
