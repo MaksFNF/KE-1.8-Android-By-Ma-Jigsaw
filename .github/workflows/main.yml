@@ -82,7 +82,8 @@ jobs:
             echo "Патчим: $f"
             sed -i '1i #include <unistd.h>' "$f"
           done
-          haxelib run lime rebuild extension-webm android -DHXCPP_ARMV7
+          export HXCPP_ARMV7=1
+          haxelib run lime rebuild extension-webm android
 
       - name: Create Version Tag
         run: echo "${{github.run_id}}" > VERSION
