@@ -87,11 +87,18 @@ jobs:
           export ANDROID_NDK_ROOT=/opt/hostedtoolcache/ndk/r21e/x64
           haxelib run hxcpp Build.xml -Dandroid -DHXCPP_ARMV7
           
-      - name: Rebuild linc_luajit
+      - name: Rebuild lua
         run: |
-          cd /home/runner/haxelib/linc_luajit/*/project
-          export ANDROID_NDK_ROOT=/opt/hostedtoolcache/ndk/r21e/x64
-          haxelib run hxcpp Build.xml -Dandroid -DHXCPP_ARMV7
+          echo "=== Папки haxelib: ==="
+          ls /home/runner/haxelib
+          for d in /home/runner/haxelib/*lua* /home/runner/haxelib/*Lua*; do
+            if [ -d "$d/project" ]; then
+              echo "Собираем: $d"
+              cd "$d/project"
+              export ANDROID_NDK_ROOT=/opt/hostedtoolcache/ndk/r21e/x64
+              haxelib run hxcpp Build.xml -Dandroid -DHXCPP_ARMV7
+            fi
+          done
 
       - name: Create Version Tag
         run: echo "${{github.run_id}}" > VERSION
