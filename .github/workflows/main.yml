@@ -90,7 +90,7 @@ jobs:
       - name: Rebuild lua
         run: |
           export ANDROID_NDK_ROOT=/opt/hostedtoolcache/ndk/r21e/x64
-          haxelib run hxcpp /home/runner/haxelib/linc_luajit/git/linc/linc_lua.xml -Dandroid -DHXCPP_ARMV7
+          haxelib run lime rebuild linc_luajit android
 
       - name: Create Version Tag
         run: echo "${{github.run_id}}" > VERSION
